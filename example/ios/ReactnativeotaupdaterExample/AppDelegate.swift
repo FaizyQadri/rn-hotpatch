@@ -2,6 +2,7 @@ import UIKit
 import React
 import React_RCTAppDelegate
 import ReactAppDependencyProvider
+import Reactnativeotaupdater
 
 @main
 class AppDelegate: UIResponder, UIApplicationDelegate {
@@ -42,7 +43,10 @@ class ReactNativeDelegate: RCTDefaultReactNativeFactoryDelegate {
 #if DEBUG
     RCTBundleURLProvider.sharedSettings().jsBundleURL(forBundleRoot: "index")
 #else
-    Bundle.main.url(forResource: "main", withExtension: "jsbundle")
+    if let customURL = Reactnativeotaupdater.getBundleURL() {
+        return URL(fileURLWithPath: customURL)
+    }
+    return Bundle.main.url(forResource: "main", withExtension: "jsbundle")
 #endif
   }
 }

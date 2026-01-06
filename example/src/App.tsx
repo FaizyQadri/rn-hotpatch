@@ -1,12 +1,20 @@
+import { useEffect } from 'react';
 import { Text, View, StyleSheet } from 'react-native';
-import { multiply } from 'react-native-reactnativeotaupdater';
+import {
+  applyOTAIfApplicable,
+  multiply,
+} from 'react-native-reactnativeotaupdater';
 
 const result = multiply(3, 7);
 
 export default function App() {
+  useEffect(() => {
+    applyOTAIfApplicable();
+  }, []);
   return (
     <View style={styles.container}>
       <Text>Result: {result}</Text>
+      <Text>Result: new</Text>
     </View>
   );
 }
